@@ -33,12 +33,14 @@ export type Company = {
   roles: Role[]; // newest first
 };
 
-export type ProjectStatus = "Side project" | "Work in progress" | "Exploration" | "Experiments";
+export type ProjectStatus = "Side project" | "In progress" | "Work in progress" | "Exploration" | "Experiments";
 
 export type Project = {
   slug: string;
   title: string;
   status: ProjectStatus;
+  /** Optional one-line emphasis shown above the summary (featured cards only). */
+  lead?: string;
   summary: string;
   details?: string[];
   tech: string[];
@@ -47,8 +49,8 @@ export type Project = {
     demo?: string;
     docs?: string;
   };
-  /** "mykart-architecture" renders the built-in diagram; or point to an image in /public. */
-  media?: { kind: "diagram"; id: "mykart-architecture" } | { kind: "image"; src: string; alt: string };
+  /** "mykart-architecture" / "jarvis-flow" render the built-in diagrams; or point to an image in /public. */
+  media?: { kind: "diagram"; id: "mykart-architecture" | "jarvis-flow" } | { kind: "image"; src: string; alt: string };
   featured?: boolean;
 };
 
@@ -174,6 +176,9 @@ export const education = {
 
 /* ───────────── Projects ───────────── */
 
+/** Set this to the Jarvis GitHub repository URL. While empty, the card shows "Code will be linked here once it's public." */
+export const JARVIS_REPO_URL = "";
+
 export const projects: Project[] = [
   {
     slug: "mykart",
@@ -186,6 +191,7 @@ export const projects: Project[] = [
       "Eight Spring Boot services behind a gateway with stateless JWT validation and Redis rate limiting.",
       "Kafka messaging with saga orchestration, the transactional outbox pattern and idempotent payment processing.",
       "Built almost entirely with Claude Code, using custom agents, hooks and skills as an AI-native workflow.",
+      "Next: Jarvis, an orchestrator for the agent workflows used to build it.",
     ],
     tech: ["Java 21", "Kotlin", "Spring Boot", "Kafka", "PostgreSQL", "MongoDB", "Redis", "Docker"],
     links: {
@@ -197,13 +203,21 @@ export const projects: Project[] = [
     // To use a screenshot instead: { kind: "image", src: "/projects/mykart.png", alt: "…" }
   },
   {
-    slug: "ai-software-factory",
-    title: "AI Software Factory",
-    status: "Exploration",
+    slug: "jarvis",
+    title: "Jarvis",
+    status: "In progress",
+    featured: true,
+    lead: "Delegate the ticket, not your keys.",
     summary:
-      "An exploration of autonomous software engineering agents: orchestrating agents through coding workflows, code review and everyday engineering automation.",
-    tech: ["LLM APIs", "AI agents", "MCP", "Agent orchestration"],
-    links: { repo: "", demo: "" }, // TODO: add once public
+      "AI coding agents are fast, but you can't hand one your repo, your network and push rights. Jarvis runs Claude Code inside a state machine, a sandbox and an approval gate: you describe the change, approve the exact plan, and get back a tested diff. It can't push, merge or touch a credential.",
+    details: [
+      "A deterministic workflow around a probabilistic agent: persisted state machine and step journal.",
+      "Human approval bound to the SHA-256 of the plan; the agent can't push, merge or read credentials.",
+      "Tests run in a Docker container with no network; per-run sandbox and path guard on a managed clone.",
+    ],
+    tech: ["Kotlin", "Spring Boot", "AI agents", "Agent orchestration", "Docker"],
+    links: { repo: JARVIS_REPO_URL },
+    media: { kind: "diagram", id: "jarvis-flow" },
   },
   {
     slug: "distributed-systems-playground",

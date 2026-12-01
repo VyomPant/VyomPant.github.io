@@ -42,7 +42,7 @@ Append an object to `projects`:
 {
   slug: "my-project",
   title: "My Project",
-  status: "Work in progress",          // "Side project" | "Work in progress" | "Exploration" | "Experiments"
+  status: "In progress",                // "Side project" | "In progress" | "Work in progress" | "Exploration" | "Experiments"
   summary: "One or two sentences.",
   tech: ["Kotlin", "Kafka"],
   links: { repo: "https://github.com/…", demo: "", docs: "" },
@@ -50,7 +50,7 @@ Append an object to `projects`:
 }
 ```
 
-Put screenshots or architecture diagrams in `public/projects/`. Anything that isn't `"Side project"` gets a dashed card, so unfinished work is visibly marked as such. Set `featured: true` to show a project in the large card at the top.
+Put screenshots or architecture diagrams in `public/projects/`. Cards with `featured: true` are large and solid. All others get a dashed card, so early-stage work is visibly marked as such. The Jarvis repository link is the single `JARVIS_REPO_URL` constant just above `projects`.
 
 ### Publishing an article
 
