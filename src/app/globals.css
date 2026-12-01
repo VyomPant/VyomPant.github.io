@@ -1,26 +1,110 @@
 @import "tailwindcss";
+@import "@fontsource-variable/instrument-sans/standard.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
 
+/*
+  Design tokens.
+  Dark (graphite + brass) is the default; html.light switches to the light palette.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --bg: #0d0f13;
+  --surface: #13161c;
+  --raised: #1a1e25;
+  --line: #252a33;
+  --line-strong: #353b46;
+  --text: #ecebe6;
+  --muted: #959ba5;
+  --faint: #646a75;
+  --accent: #d9ae62; /* brass */
+  --accent-soft: rgb(217 174 98 / 0.12);
+  --steel: #86a2d0;
+  --sage: #8dbd9f;
+  --glow: rgb(217 174 98 / 0.07);
+}
+
+html.light {
+  color-scheme: light;
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --raised: #eceef2;
+  --line: #dcdfe5;
+  --line-strong: #c6cad2;
+  --text: #15181d;
+  --muted: #555b66;
+  --faint: #8a909a;
+  --accent: #8a6216;
+  --accent-soft: rgb(138 98 22 / 0.09);
+  --steel: #3d5d92;
+  --sage: #3c7855;
+  --glow: rgb(138 98 22 / 0.06);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-steel: var(--steel);
+  --color-sage: var(--sage);
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Condensed display setting used for the big headline type. */
+  .display {
+    font-stretch: 86%;
+    font-weight: 560;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+  }
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    transition:
+      text-decoration-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .link-underline:hover {
+    text-decoration-color: var(--accent);
+  }
 }
