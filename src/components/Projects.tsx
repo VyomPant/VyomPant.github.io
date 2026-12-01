@@ -3,11 +3,12 @@ import Image from "next/image";
 import { projects, type Project } from "@/content/site";
 import { asset, isSet } from "@/lib/paths";
 import { GitHubIcon } from "./BrandIcons";
+import { JarvisFlow } from "./JarvisFlow";
 import { MyKartDiagram } from "./MyKartDiagram";
 import { Section } from "./Section";
 
 function StatusBadge({ status }: { status: Project["status"] }) {
-  const finished = status === "Side project";
+  const finished = status === "Side project" || status === "In progress";
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs ${
@@ -65,7 +66,9 @@ function Tech({ items }: { items: string[] }) {
 
 function Media({ project }: { project: Project }) {
   if (!project.media) return null;
-  if (project.media.kind === "diagram") return <MyKartDiagram />;
+  if (project.media.kind === "diagram") {
+    return project.media.id === "jarvis-flow" ? <JarvisFlow /> : <MyKartDiagram />;
+  }
   return (
     <Image
       src={asset(project.media.src)}
@@ -86,6 +89,7 @@ function FeaturedProject({ project }: { project: Project }) {
             <h3 className="display text-4xl">{project.title}</h3>
             <StatusBadge status={project.status} />
           </div>
+          {project.lead && <p className="font-medium">{project.lead}</p>}
           <p className="leading-relaxed">{project.summary}</p>
         </div>
         <div className="flex flex-col gap-6">
